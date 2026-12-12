@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S & S Motors | Premium Cars</title>
+
+<style>
+ {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: #202832;
+    background: #f5f6f7;
+    line-height: 1.6;
+}
+
+:root {
+    --dark: #101820;
+    --gold: #d6a85b;
+}
+
+nav {
+    background: var(--dark);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav h2 { color: var(--gold); }
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+nav a:hover { color: var(--gold); }
+
+
+.hero {
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    color: white;
+    background:
+        linear-gradient(90deg, #101820ed, #10182050),
+        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85")
+        center/cover;
+}
+
+.hero-content { max-width: 650px; }
+
+.hero small {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 68px);
+    line-height: 1.15;
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #e0e3e6;
+    margin-bottom: 25px;
+    max-width: 520px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #f1cc83;
+    transform: translateY(-2px);
+}
+
+
+section {
+    padding: 70px 7%;
+    scroll-margin-top: 75px;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.heading small {
+    color: #98702f;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.heading h2 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 8px 0;
+    color: var(--dark);
+}
+
+.heading p {
+    max-width: 650px;
+    margin: auto;
+    color: #69717a;
+}
+
+
+#cars { background: #f5f6f7; }
+
+.car-tools {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.car-tools input {
+    width: min(100%, 350px);
+    padding: 12px;
+    border: 1px solid #d5d9dd;
+    border-radius: 5px;
+    font-size: 15px;
+}
+
+.filter-btn {
+    padding: 10px 15px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--dark);
+    color: white;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.cars {
+    background: white;
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px #0000000d;
+    transition: .3s;
+}
+
+.cars:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px #0002;
+}
+
+.car-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.cars img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+    transition: .4s;
+}
+
+.cars:hover img { transform: scale(1.05); }
+
+.tag {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--gold);
+    color: var(--dark);
+    padding: 4px 9px;
+    font-size: 11px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.car-info { padding: 18px; }
+
+.car-info h3 { font-size: 21px; }
+
+.car-info p {
+    color: #69717a;
+    font-size: 13px;
+}
+
+.specs {
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    padding: 9px 0;
+    margin: 12px 0;
+    color: #69717a;
+    font-size: 11px;
+}
+
+.price {
+    color: #98702f;
+    font-size: 17px;
+    font-weight: bold;
+    margin: 10px 0;
+}
+
+.quantity {
+    width: 60px;
+    padding: 6px;
+    margin-left: 5px;
+}
+
+.car-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.car-buttons .btn {
+    padding: 10px 5px;
+    font-size: 12px;
+}
+
+.car-buttons .enquire {
+    background: var(--dark);
+    color: white;
+}
+
+#about {
+    background: var(--dark);
+    color: white;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.about-photo {
+    min-height: 410px;
+    border-radius: 8px;
+    background:
+        url("https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1100&q=85")
+        center/cover;
+}
+
+.about-text small {
+    color: var(--gold);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.about-text h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.about-text p {
+    color: #cbd1d7;
+    margin-bottom: 16px;
+}
+
+.about-points {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.about-point {
+    padding: 13px;
+    border-left: 3px solid var(--gold);
+    background: #ffffff0c;
+}
+
+.about-point strong {
+    display: block;
+    color: var(--gold);
+}
+
+.about-point span {
+    font-size: 12px;
+    color: #d5d9dd;
+}
+
+
+#services { background: white; }
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.feature {
+    border: 1px solid #e6e7e9;
+    border-radius: 8px;
+    padding: 28px;
+    transition: .3s;
+}
+
+.feature:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.feature .icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.feature h3 { margin-bottom: 8px; }
+
+.feature p {
+    font-size: 14px;
+    color: #69717a;
+}
+
+
+#contact { background: #eae7df; }
+
+.contact-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 25px;
+}
+
+.contact-info {
+    background: var(--dark);
+    color: white;
+    padding: 32px;
+    border-radius: 8px;
+}
+
+.contact-info small {
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-weight: bold;
+}
+
+.contact-info h3 {
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.contact-info > p {
+    color: #cbd1d7;
+    margin-bottom: 25px;
+}
+
+.detail {
+    padding: 15px 0;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.detail strong {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 5px;
+}
+
+.detail a,
+.detail span {
+    color: white;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.contact-form {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+}
+
+.contact-form h3 {
+    font-size: 25px;
+    margin-bottom: 5px;
+}
+
+.contact-form > p {
+    color: #69717a;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 1px solid #d5d9dd;
+    border-radius: 4px;
+    font: inherit;
+    font-size: 14px;
+}
+
+.contact-form textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.contact-form .btn { width: 100%; }
+
+.note {
+    font-size: 11px !important;
+    margin-top: 12px;
+}
+
+
+footer {
+    background: #080e13;
+    color: white;
+    padding: 30px 7%;
+    text-align: center;
+}
+
+footer h3 { color: var(--gold); }
+
+footer p {
+    color: #cbd1d7;
+    margin: 8px 0;
+}
+
+footer a {
+    color: var(--gold);
+    text-decoration: none;
+    margin: 0 8px;
+}
+
+@media (max-width: 1000px) {
+    .container { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    nav { justify-content: center; text-align: center; }
+    nav a { margin: 0 7px; line-height: 2.5; }
+    .hero { min-height: 430px; padding: 55px 6%; }
+    section { padding: 55px 5%; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .about-photo { min-height: 270px; }
+    .features { grid-template-columns: 1fr; }
+    .contact-info, .contact-form { padding: 23px; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+}
+
+@media (max-width: 400px) {
+    .container { grid-template-columns: 1fr; }
+    .cars img { height: 215px; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <h2>S &amp; S MOTORS</h2>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#cars">Cars</a>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+    <div class="hero-content">
+        <small>WELCOME TO S &amp; S MOTORS</small>
+        <h1>Find Your Dream Car</h1>
+        <p>
+            Discover premium automobiles, elegant designs
+            and exciting performance. Your next journey begins here.
+        </p>
+        <a href="#cars" class="btn">Explore Our Cars →</a>
+    </div>
+</header>
+
+<section id="cars">
+    <div class="heading">
+        <small>OUR COLLECTION</small>
+        <h2>Featured Cars</h2>
+        <p>Explore luxury vehicles, sports cars and SUVs to discover your next favourite.</p>
+    </div>
+
+    <div class="car-tools">
+        <input id="searchCar" type="search" placeholder="Search for a car...">
+        <button class="filter-btn active" data-filter="all">All Cars</button>
+        <button class="filter-btn" data-filter="luxury">Luxury</button>
+        <button class="filter-btn" data-filter="sports">Sports</button>
+        <button class="filter-btn" data-filter="suv">SUV</button>
+    </div>
+
+    <div class="container" id="carList">
+    
+            <article class="cars" data-name="audi" data-category="luxury">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=800&q=80" alt="Audi luxury car">
+                <span class="tag">Luxury</span>
+            </div>
+            <div class="car-info">
+                <h3>Audi</h3>
+                <p>Luxury, comfort and performance.</p>
+                <div class="specs">Premium • Automatic</div>
+                <div class="price">Rs. 50 Lakhs</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="bugatti" data-category="sports">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=800&q=80" alt="Exotic sports car">
+                <span class="tag">Sports</span>
+            </div>
+            <div class="car-info">
+                <h3>Bugatti</h3>
+                <p>Bold design and exotic styling.</p>
+                <div class="specs">Supercar • Performance</div>
+                <div class="price">Price on Request</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="bmw" data-category="luxury">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800&q=80" alt="BMW luxury vehicle">
+                <span class="tag">Premium</span>
+            </div>
+            <div class="car-info">
+                <h3>BMW</h3>
+                <p>Sporty character and refined comfort.</p>
+                <div class="specs">Luxury • Automatic</div>
+                <div class="price">Rs. 75 Lakhs</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="mercedes benz" data-category="luxury">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800&q=80" alt="Mercedes-Benz luxury vehicle">
+                <span class="tag">Luxury</span>
+            </div>
+            <div class="car-info">
+                <h3>Mercedes-Benz</h3>
+                <p>Elegant design and premium comfort.</p>
+                <div class="specs">Premium • Comfort</div>
+                <div class="price">Rs. 90 Lakhs</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="lamborghini" data-category="sports">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800&q=80" alt="Exotic performance car">
+                <span class="tag">Sports</span>
+            </div>
+            <div class="car-info">
+                <h3>Lamborghini</h3>
+                <p>Striking design and supercar appeal.</p>
+                <div class="specs">Sports • Premium</div>
+                <div class="price">Price on Request</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="ferrari" data-category="sports">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=800&q=80" alt="Ferrari-style sports car">
+                <span class="tag">Performance</span>
+            </div>
+            <div class="car-info">
+                <h3>Ferrari</h3>
+                <p>Distinctive styling and sporty character.</p>
+                <div class="specs">Sports • Performance</div>
+                <div class="price">Price on Request</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="porsche" data-category="sports">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Porsche sports car">
+                <span class="tag">Sport</span>
+            </div>
+            <div class="car-info">
+                <h3>Porsche</h3>
+                <p>Dynamic performance and iconic design.</p>
+                <div class="specs">Sports • Premium</div>
+                <div class="price">Price on Request</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cars" data-name="toyota suv" data-category="suv">
+            <div class="car-image">
+                <img loading="lazy" src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=800&q=80" alt="Modern SUV">
+                <span class="tag">SUV</span>
+            </div>
+            <div class="car-info">
+                <h3>Toyota SUV</h3>
+                <p>Versatile style for family adventures.</p>
+                <div class="specs">Family • SUV</div>
+                <div class="price">Rs. 65 Lakhs</div>
+                <label>Quantity <input class="quantity" type="number" min="1" max="10" value="1"></label>
+                <div class="car-buttons">
+                    <button class="btn add-cart">Add to Cart</button>
+                    <button class="btn enquire buy-now">Enquire Now</button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+    <p style="text-align:center;color:#69717a;font-size:12px;margin-top:25px;">
+        Sample prices only. Images are illustrative. Confirm actual car model and price before purchase.
+    </p>
+</section>
+
+<section id="about">
+    <div class="about-grid">
+        <div class="about-photo" role="img" aria-label="Premium sports car"></div>
+
+        <div class="about-text">
+            <small>ABOUT OUR SHOWROOM</small>
+            <h2>Passion for Cars.<br>Commitment to You.</h2>
+            <p>
+                S &amp; S Motors is a premium automotive showroom concept
+                for people who appreciate comfort, style and performance.
+            </p>
+            <p>
+                We make it easy to explore different vehicles, compare
+                your interests and send an enquiry about your preferred car.
+            </p>
+
+            <div class="about-points">
+                <div class="about-point">
+                    <strong>Our Vision</strong>
+                    <span>A simple, enjoyable car discovery experience.</span>
+                </div>
+                <div class="about-point">
+                    <strong>Our Collection</strong>
+                    <span>Luxury, sports cars and SUVs.</span>
+                </div>
+                <div class="about-point">
+                    <strong>Our Values</strong>
+                    <span>Clear information and customer care.</span>
+                </div>
+                <div class="about-point">
+                    <strong>Our Goal</strong>
+                    <span>Help visitors find their preferred vehicle.</span>
+                </div>
+            </div>
+            <a href="#contact" class="btn">Contact Our Team →</a>
+        </div>
+    </div>
+</section>
+
+
+<section id="services">
+    <div class="heading">
+        <small>WHY S &amp; S MOTORS</small>
+        <h2>A Better Way to Explore Cars</h2>
+        <p>Find vehicles, browse categories and enquire with ease.</p>
+    </div>
+
+    <div class="features">
+        <div class="feature">
+            <div class="icon">🚘</div>
+            <h3>Featured Collection</h3>
+            <p>Explore different automotive styles in one place.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">🔍</div>
+            <h3>Easy Search</h3>
+            <p>Search car names and filter by vehicle category.</p>
+        </div>
+        <div class="feature">
+            <div class="icon">✉️</div>
+            <h3>Vehicle Enquiries</h3>
+            <p>Prepare an email to ask about a car's specifications and availability.</p>
+        </div>
+    </div>
+</section>
+
+
+<section id="contact">
+    <div class="heading">
+        <small>GET IN TOUCH</small>
+        <h2>Contact S &amp; S Motors</h2>
+        <p>Have a question about a vehicle? Send us your enquiry.</p>
+    </div>
+
+    <div class="contact-grid">
+        <div class="contact-info">
+            <small>CONTACT DETAILS</small>
+            <h3>Let's Talk Cars.</h3>
+            <p>We're ready to hear which vehicle interests you.</p>
+
+            <div class="detail">
+                <strong>Email</strong>
+                <a href="mailto:hamzashakeel0318@gmail.com">
+                    hamzashakeel0318@gmail.com
+                </a>
+            </div>
+            <div class="detail">
+                <strong>Business</strong>
+                <span>S &amp; S Motors</span>
+            </div>
+            <div class="detail">
+                <strong>Enquiries</strong>
+                <span>Vehicle information and availability</span>
+            </div>
+        </div>
+
+        <form class="contact-form" id="contactForm">
+            <h3>Send an Enquiry</h3>
+            <p>Fill in the details to prepare your email.</p>
+
+            <div class="form-row">
+                <input type="text" id="name" placeholder="Full Name" required>
+                <input type="email" id="email" placeholder="Email Address" required>
+            </div>
+            <input type="text" id="subject" placeholder="Subject" required>
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+            <button type="submit" class="btn">Send Message →</button>
+            <p class="note">
+                This form opens your email application; it does not store messages on this website.
+            </p>
+        </form>
+    </div>
+</section>
+
+<footer>
+    <h3>S &amp; S MOTORS</h3>
+    <p>Your Journey, Our Passion.</p>
+    <p>
+        <a href="#home">Home</a> |
+        <a href="#cars">Cars</a> |
+        <a href="#about">About</a> |
+        <a href="#contact">Contact</a>
+    </p>
+    <p>&copy; <span id="year"></span> S &amp; S Motors. All rights reserved.</p>
+</footer>
+
+<script>
+let cartCount = 0;
+let activeFilter = "all";
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+const cards = [...document.querySelectorAll(".cars")];
+const search = document.getElementById("searchCar");
+
+function filterCars() {
+    const term = search.value.toLowerCase().trim();
+
+    cards.forEach(card => {
+        const name = card.dataset.name.toLowerCase();
+        const category = card.dataset.category;
+
+        card.style.display =
+            name.includes(term) &&
+            (activeFilter === "all" || category === activeFilter)
+                ? ""
+                : "none";
+    });
+}
+
+search.addEventListener("input", filterCars);
+
+document.querySelectorAll(".filter-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(item =>
+            item.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        activeFilter = button.dataset.filter;
+        filterCars();
+    });
+});
+
+
+document.querySelectorAll(".add-cart").forEach(button => {
+    button.addEventListener("click", () => {
+        const card = button.closest(".cars");
+        const quantity = Number(card.querySelector(".quantity").value);
+
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+            alert("Please select a quantity between 1 and 10.");
+            return;
+        }
+
+        cartCount += quantity;
+        alert(quantity + " item(s) added. Demo cart quantity: " + cartCount);
+    });
+});
+
+document.querySelectorAll(".buy-now").forEach(button => {
+    button.addEventListener("click", () => {
+        const card = button.closest(".cars");
+        const carName = card.querySelector("h3").textContent;
+
+        document.getElementById("subject").value = "Enquiry about " + carName;
+        document.getElementById("message").value =
+            "Hello S & S Motors,\n\nI am interested in the " + carName +
+            ". Please share the current price, specifications and availability.\n\nThank you.";
+
+        document.getElementById("contact").scrollIntoView({
+            behavior: "smooth"
+        });
+    });
+});
+
+
+document.getElementById("contactForm").addEventListener("submit", event => {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const subject = document.getElementById("subject").value.trim();
+    const message = document.getElementById("message").value.trim();
+
+    const body = "Name: " + name + "\nEmail: " + email +
+        "\n\nMessage:\n" + message;
+
+    window.location.href =
+        "mailto:hamzashakeel0318@gmail.com" +
+        "?subject=" + encodeURIComponent(subject) +
+        "&body=" + encodeURIComponent(body);
+});
+</script>
+
+</body>
+</html>
+ 
